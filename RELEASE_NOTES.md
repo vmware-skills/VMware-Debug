@@ -1,3 +1,17 @@
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- No new runtime changes or GitHub release during 7–13 December. Existing incident/evidence behavior is unchanged.
+- This weekly note does not announce new diagnosis coverage, integrations or backend acceptance.
+
+### 中文
+
+- 12 月 7–13 日没有新的运行时代码变更或 GitHub Release，既有事件与证据处理行为不变。
+- 本周说明不代表新增诊断覆盖、集成能力或后端验收。
+<!-- weekly-highlights:2026-12-07:end -->
+
 ## v2.4.0 — Scenario investigations, case reports and host helpers (2026-11-21)
 
 Add two host-operated read-only investigation procedures and bilingual report guidance. Optional get_case report_view adds a sanitized ledger projection; omission preserves the old response. Report generation does not collect remote data, mutate the case, or promote its recorded grade. Bounded real read/report checks were performed; autonomous acceptance and broader failure validation remain separate. Add opt-in Python context selection, explicit connected-MCP read bindings and metadata-only in-process task accounting. These do not add MCP tools, official compatibility, distributed enforcement or measured token savings.

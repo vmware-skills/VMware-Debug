@@ -2,6 +2,17 @@
 
 # VMware-Debug
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- No new runtime changes or GitHub release during 7–13 December. Existing incident/evidence behavior is unchanged.
+- This weekly note does not announce new diagnosis coverage, integrations or backend acceptance.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 Build a clearer incident timeline from evidence you already have.
