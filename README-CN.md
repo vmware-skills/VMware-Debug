@@ -83,3 +83,5 @@ CLI/MCP 分析工具不连接 VMware API，也不执行修复。本地保存案�
 
 
 只读[VM 性能异常](https://github.com/vmware-skills/VMware-Debug/blob/main/skills/vmware-debug/references/vm-performance-CN.md)与[主机告警](https://github.com/vmware-skills/VMware-Debug/blob/main/skills/vmware-debug/references/host-alarms-CN.md)流程定义证据、分支和停止条件。get_case 的可选 report_view 提供简报/运维详情/调查记录，复用现有账本。已通过有限实验室只读/报告检查；完整自主采集、受控 token 对照和官方 MCP 环境验证仍为后续待办。
+
+测试：[本地测试与验收边界](TESTING-CN.md)。
