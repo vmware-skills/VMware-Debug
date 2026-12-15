@@ -83,3 +83,5 @@ Opt-in Python host helpers select live scenario schemas, bind connected read-onl
 
 
 Read-only [VM performance](https://github.com/vmware-skills/VMware-Debug/blob/main/skills/vmware-debug/references/vm-performance.md) and [host alarm](https://github.com/vmware-skills/VMware-Debug/blob/main/skills/vmware-debug/references/host-alarms.md) procedures define evidence, branches and stops. Optional get_case report_view selects brief/operator/investigation projections of the existing ledger. Bounded lab read/report checks have passed; full autonomous collection, controlled token comparisons and official MCP environment validation remain follow-up work.
+
+Testing: [local tests and validation boundaries](TESTING.md).
