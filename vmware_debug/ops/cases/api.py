@@ -154,11 +154,14 @@ def submit_evidence(
     record_case_timeline as a zero, advising the caller to do what they had just done.
     """
     shape = inspect_payload(payload)
+    recorded_at = utc_now()
     item = Evidence(
         source_skill=source_skill,
         source_tool=source_tool,
         query=dict(query or {}),
-        fetched_at=fetched_at or utc_now(),
+        fetched_at=fetched_at or recorded_at,
+        recorded_at=recorded_at,
+        fetched_at_basis="caller_reported" if fetched_at else "submission_time_fallback",
         summary=summary,
         window_start=window_start,
         window_end=window_end,

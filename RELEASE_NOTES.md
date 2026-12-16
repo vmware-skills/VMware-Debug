@@ -1,3 +1,9 @@
+## Unreleased
+
+Evidence keeps local recorded_at separately from fetched_at, with caller_reported or submission_time_fallback origin; old records keep null metadata.
+
+中文：证据分别保存本地 recorded_at 和 fetched_at，并标记调用者报告或提交时刻回退；旧记录元数据为空。
+
 <!-- weekly-highlights:2026-12-07:start -->
 ## This week — 7–13 December 2026
 

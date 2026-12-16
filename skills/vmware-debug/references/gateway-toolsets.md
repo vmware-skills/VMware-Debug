@@ -26,7 +26,7 @@ Resolve an exact VM in Monitor, then call investigate_vm. Resolve its Aria resou
 
 Discover keys before metrics: the JSON starts with CPU keys; repeat list_metric_keys with memory/storage filters as needed, using only returned keys with understood units. Do not invent a CPU-ready key or infer storage latency from throughput. Query only the requested facts; summary=True limits point output but preserves missing-key indications and aggregation caveats. AVG summaries are summaries of interval averages, not raw peaks.
 
-hours is relative to collection time for investigate_vm and get_resource_metrics. Record actual returned sample times and fetched_at. These calls cannot express an arbitrary historical start/end window: if they do not cover the incident, record the gap rather than treating the current hour as historical evidence. Aria is required for this profile's metric branch; if unavailable, retain the Monitor observation and explicit gaps without claiming a performance diagnosis.
+hours is relative to collection time. The unreleased Aria candidate also accepts absolute begin_time_ms/end_time_ms for a frozen historical window; use them when present in the connected tool schema. Older releases and Monitor investigate_vm remain relative-window calls. Record returned bounds and retain a coverage gap when the incident window is not covered. An unavailable Aria connection leaves Monitor observations and a gap.
 
 ## Host alarms: five tools
 
