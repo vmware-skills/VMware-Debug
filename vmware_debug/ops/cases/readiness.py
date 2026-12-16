@@ -163,8 +163,14 @@ def readiness(available_skills: list[str] | None = None) -> dict[str, Any]:
             "missing_decisive": missing_decisive,
         }
 
+    scope = {
+        "basis": "catalog_assumed" if available_skills is None else "caller_reported",
+        "reported_skills": None if available_skills is None else list(available_skills),
+        "host_reachability": "unknown",
+    }
     note = (
-        "Ceilings are what the evidence available here can support, not a "
+        f"Availability scope: {scope['basis']}; actual host reachability is unknown. "
+        "Ceilings follow that scope, not a "
         "prediction about any one case. A category at 'candidate' is short "
         "of corroboration: it needs two independent sources, and two calls "
         "to one skill are one source. Each unavailable class above carries "
@@ -183,6 +189,7 @@ def readiness(available_skills: list[str] | None = None) -> dict[str, Any]:
         )
 
     return {
+        "availability_scope": scope,
         "classes": classes,
         "categories": categories,
         "unrecognised_skills": list(unrecognised),

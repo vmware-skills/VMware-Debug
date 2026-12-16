@@ -36,3 +36,5 @@ Aria `list_alerts` 的 `coverage.collection_scope=retained_alert_records`。
 “Log Insight 未接入本次运行宿主，此处无法取得其日志证据”，不写“无 Log Insight”。
 配置或清单若已证明产品存在，保留这一事实及宿主访问缺口；没有部署证据时部署状态
 为未知。不得由工具缺失推断安装、许可、健康状态或历史无事件。
+
+Debug 公开详细报告不暴露存储中的提交时刻回退值：fetched_at 为 null，recorded_at 与 basis 保留。见[可空报告契约](report-semantics-CN.md)。

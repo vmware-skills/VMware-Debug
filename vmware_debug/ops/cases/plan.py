@@ -141,6 +141,7 @@ def plan_next(
 
     return {
         "case_id": case_id,
+        "availability_scope": ready["availability_scope"],
         "category": inferred,
         "category_signals": signals,
         "steps": steps,
@@ -152,7 +153,11 @@ def plan_next(
             if inferred
             else ready["categories"]["platform"]["ceiling"]
         ),
-        "note": _note(inferred, steps, already, unavailable, held_back, signals),
+        "note": (
+            f"Availability scope: {ready['availability_scope']['basis']}; "
+            "actual host reachability is unknown. "
+            + _note(inferred, steps, already, unavailable, held_back, signals)
+        ),
     }
 
 

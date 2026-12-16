@@ -7,3 +7,5 @@ get_case(case_id, report_view="brief")、"operator"、"investigation" 分别获�
 使用唯一正本流程：[VM 性能异常](vm-performance-CN.md)、[主机告警](host-alarms-CN.md)。已通过有限实验室只读采集与报告检查；更广泛的自主/故障及官方环境验证仍为后续待办。
 
 各视图的假设均保留现有分级判定（open/excluded），不能因报告深度不同而把已排除假设重新当成待定。
+
+[公开时间与可用性契约](report-semantics-CN.md).

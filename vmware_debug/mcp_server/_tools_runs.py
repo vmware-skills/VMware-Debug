@@ -53,13 +53,16 @@ def register_callbacks(server, runtime, _case_error):
     @server.tool(name="get_case_readiness", annotations=runtime._READ)
     @runtime.vmware_tool(risk_level="low")
     def get_case_readiness(available_skills: Optional[list[str]] = None) -> dict:
-        """[READ] What strength of conclusion can this environment reach?
+        """[READ] Read readiness under catalogue or caller-reported skills.
 
         WHEN: before starting an investigation, or when a case will not go
         higher and you want to know whether that is fixable. Answering this
         first is worth far more than discovering it halfway through.
 
-        RETURNS: {classes, categories, unrecognised_skills, note}. A name that
+        RETURNS: {availability_scope, classes, categories, unrecognised_skills, note}.
+        availability_scope.basis is catalog_assumed when omitted, caller_reported
+        for an explicit available_skills list; reported_skills preserves that list
+        or null. host_reachability is unknown: no live host probe is performed. A name that
         matched no skill in the catalogue comes back in `unrecognised_skills`
         rather than being absorbed into "not installed" — otherwise a typo reads
         as advice to install something you already have. Per evidence class:
@@ -79,7 +82,7 @@ def register_callbacks(server, runtime, _case_error):
         are mounted under $OPS_HOME/knowledge/.
 
         Args:
-            available_skills: The skills actually installed and configured, in
+            available_skills: Caller-reported skills usable in this run, in
                 either of the family's spellings — "monitor" and "vmware-monitor"
                 name the same thing. Omit to assume all of them, which reports
                 the ceiling imposed by the family itself rather than by this
@@ -107,15 +110,17 @@ def register_callbacks(server, runtime, _case_error):
 
         RETURNS: {category, category_signals, steps, already_covered,
         held_back, unavailable,
-        ceiling, note}. Steps are interleaved across evidence classes, so you
+        ceiling, availability_scope, note}. Scope distinguishes catalog_assumed
+        from caller_reported skills; actual host reachability remains unknown.
+        Steps are interleaved across evidence classes, so you
         get breadth before depth — corroboration is counted in distinct sources,
         which is what actually moves the grade.
         Each step is {evidence_class, skill, tool, purpose, objects, window,
         degraded} — call that skill's tool, then submit the result with
         submit_case_evidence.
 
-        GOTCHAS: `unavailable` is the important half. A source this install
-        cannot reach is listed there with how_to_supply rather than left out, so
+        GOTCHAS: `unavailable` is the important half. A source outside the
+        declared availability scope is listed there with how_to_supply rather than left out, so
         the gap is visible now instead of when the conclusion refuses to firm
         up. An empty `steps` is never silent — `note` says whether everything
         reachable is already in, or whether nothing here can be reached.
@@ -131,7 +136,7 @@ def register_callbacks(server, runtime, _case_error):
                 power_lifecycle, auth, platform, licensing,
                 data_collection. Omit to infer, then read
                 `category_signals` for the word that decided it.
-            available_skills: Narrow to the skills actually installed, in either
+            available_skills: Narrow to caller-reported skills usable here, in either
                 spelling ("monitor" or "vmware-monitor"). Omit to assume all of
                 them, which can produce steps this install cannot run.
             max_steps: How many steps to return, at least 1. The default of 6

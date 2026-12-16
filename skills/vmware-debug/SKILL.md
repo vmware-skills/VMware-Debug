@@ -326,4 +326,4 @@ closed but keeps its files. Remove a case by deleting its folder.
 
 MIT.
 
-Follow the [investigation time/source contract](references/investigation-evidence.md).
+Report contracts: [time and availability semantics](references/report-semantics.md).
