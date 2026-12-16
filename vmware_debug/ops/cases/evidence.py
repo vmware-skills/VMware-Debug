@@ -72,6 +72,8 @@ class Evidence:
     #: only the second can carry a conclusion.
     knowledge_entry_id: str | None = None
     evidence_id: str = ""
+    recorded_at: str | None = None
+    fetched_at_basis: str | None = None
 
     def __post_init__(self) -> None:
         _require(
@@ -102,6 +104,8 @@ class Evidence:
             "source_tool": self.source_tool,
             "query": dict(self.query),
             "fetched_at": self.fetched_at,
+            "recorded_at": self.recorded_at,
+            "fetched_at_basis": self.fetched_at_basis,
             "window_start": self.window_start,
             "window_end": self.window_end,
             "time_source": self.time_source,
@@ -119,6 +123,8 @@ class Evidence:
             source_tool=d.get("source_tool", ""),
             query=dict(d.get("query") or {}),
             fetched_at=d.get("fetched_at", ""),
+            recorded_at=d.get("recorded_at"),
+            fetched_at_basis=d.get("fetched_at_basis"),
             window_start=d.get("window_start"),
             window_end=d.get("window_end"),
             time_source=d.get("time_source"),
@@ -242,6 +248,8 @@ def _with_id(evidence: Evidence, evidence_id: str) -> Evidence:
         source_tool=evidence.source_tool,
         query=dict(evidence.query),
         fetched_at=evidence.fetched_at,
+        recorded_at=evidence.recorded_at,
+        fetched_at_basis=evidence.fetched_at_basis,
         summary=evidence.summary,
         window_start=evidence.window_start,
         window_end=evidence.window_end,

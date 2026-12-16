@@ -264,3 +264,5 @@ vmware-policy ≥ 1.18.1 下仍然生效（`vmware-audit policy` 会列出因改
 ## 许可证
 
 MIT。
+
+[调查时间与来源契约](investigation-evidence-CN.md).

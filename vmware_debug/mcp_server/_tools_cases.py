@@ -229,8 +229,10 @@ def register_callbacks(server, runtime, _case_error):
             summary: What this item shows, one line.
             query: The exact parameters the tool was called with, so it can be
                 re-run. Omit only if there genuinely were none.
-            fetched_at: When the fetch happened, ISO-8601. Omit to stamp now —
-                wrong for an item transcribed from earlier.
+            fetched_at: Caller-reported retrieval time, preserved without verification.
+                Omit to use submission time, labelled submission_time_fallback.
+                recorded_at separately stamps local submission; never invent a
+                precise earlier fetch time from memory.
             window_start: Start of the period the DATA COVERS, ISO-8601 — not
                 when it was fetched. get_events(hours=24) run at 10:00 and at
                 18:00 answer different questions.

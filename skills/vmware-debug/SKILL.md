@@ -325,3 +325,5 @@ closed but keeps its files. Remove a case by deleting its folder.
 ## License
 
 MIT.
+
+Follow the [investigation time/source contract](references/investigation-evidence.md).

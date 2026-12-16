@@ -25,7 +25,7 @@
 
 先 list_metric_keys 再取指标。JSON 从 CPU 开始，按需查询内存/存储，只使用真实返回且单位明确的键；不猜 CPU ready，不把吞吐当延迟。summary=True 减少点数据输出，但仍保留缺失提示与聚合限制；AVG 摘要不是原始峰值。
 
-investigate_vm 和 get_resource_metrics 的 hours 相对采集时刻，不能表达任意历史起止时间。保留 fetched_at 与真实样本时间；未覆盖事故窗口就记缺口。Aria 不可用时可保留 Monitor 观察与缺口，不能声称完成性能诊断。
+hours 相对采集时刻。未发布的 Aria 候选还接收 begin_time_ms/end_time_ms，以指定冻结历史窗口；使用前核连接工具 schema。旧发布版和 Monitor investigate_vm 仍为相对窗口。保留返回边界，未覆盖事故窗口就记缺口。Aria 不可用时保留 Monitor 观察与缺口。
 
 ## 主机告警
 
