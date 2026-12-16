@@ -54,3 +54,5 @@ unavailable here”, not “there is no Log Insight”. If configuration or inve
 establishes that the product exists, preserve that fact alongside the host
 access gap. With no deployment evidence, deployment is unknown. Do not infer
 installation, licensing, health or historical absence from a missing tool.
+
+Public detailed Debug reports suppress that stored submission-time fallback: fetched_at is null, while recorded_at and basis remain. See [nullable report contract](report-semantics.md).

@@ -1,3 +1,14 @@
+## Unreleased — public report time and declared availability
+
+Detailed report fetched_at is null for submission_time_fallback; recorded_at
+and basis remain. Stored evidence and grading are unchanged. Readiness and
+plans declare catalog_assumed/caller_reported scope and unknown host reachability.
+[Nullable report/consumer contract](skills/vmware-debug/references/report-semantics.md).
+
+中文：详细报告对提交时刻回退返回 fetched_at=null，保留 recorded_at/basis；原存储与
+分级保持。readiness/plan 明示目录假设或调用者清单作用域及未知宿主可达性。
+[可空报告与消费者契约](skills/vmware-debug/references/report-semantics-CN.md)。
+
 ## Unreleased — retained alert and host-source scope
 
 Clarify that Aria retained alert pagination does not establish full historical

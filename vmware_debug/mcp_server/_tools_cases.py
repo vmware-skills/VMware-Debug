@@ -173,6 +173,9 @@ def register_callbacks(server, runtime, _case_error):
         Args:
             report_view: Optional brief, operator or investigation report. Adds report;
                 omission preserves existing fields. Depth is not access control.
+                Detailed observation fetched_at is nullable: submission_time_fallback
+                returns null, retaining recorded_at/basis. Caller-reported times
+                remain unverified; legacy provenance can be null.
             case_id: The case id returned by open_case, or listed by list_cases.
                 An unknown id is an error, never an empty case.
         """

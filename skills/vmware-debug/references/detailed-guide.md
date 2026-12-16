@@ -291,3 +291,5 @@ against both the old and the new name, so one file serves both.
 MIT.
 
 [Investigation time and source contract](investigation-evidence.md).
+
+[Public time and availability contract](report-semantics.md).

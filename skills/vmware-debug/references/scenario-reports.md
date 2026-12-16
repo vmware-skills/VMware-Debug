@@ -7,3 +7,5 @@ Brief has no observation bodies. Operator adds sanitized summaries, source tools
 Follow the canonical [VM performance](vm-performance.md) and [host alarm](host-alarms.md) procedures. Bounded lab reads and report checks have passed; broader autonomous/fault and official-environment validation remain follow-up work.
 
 Each report hypothesis includes its existing grading verdict (open/excluded); report depth never revives an excluded hypothesis.
+
+[Public time and availability contract](report-semantics.md).

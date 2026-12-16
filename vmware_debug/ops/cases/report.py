@@ -54,6 +54,10 @@ def build_report(case_id: str, view: str) -> dict:
             for e in evidence:
                 row = {k: v for k, v in e.to_json().items()
                        if k not in {"query", "falsifies", "knowledge_entry_id"}}
+                # Persisted fallback is a legacy storage value, not retrieval time.
+                # Normalize only this public projection; keep the raw ledger intact.
+                if e.fetched_at_basis == "submission_time_fallback":
+                    row["fetched_at"] = None
                 if view == "investigation":
                     row.update(query=e.query, falsifies=list(e.falsifies),
                                knowledge_entry_id=e.knowledge_entry_id)
