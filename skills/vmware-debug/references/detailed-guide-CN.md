@@ -268,3 +268,10 @@ MIT。
 [调查时间与来源契约](investigation-evidence-CN.md).
 
 [公开时间与可用性契约](report-semantics-CN.md).
+
+## Log Insight事件时间
+
+search_logs的数值timestamp_ms在缺少通用时间字段时按明确的epoch毫秒解码；布尔、
+非数值和非有限值会被拒绝，原payload保留。该值为事件时间，证据提交/抓取来源沿证据账本。
+Harden的结构化观察可通过带time和severity=unknown的events载体进入record_case_timeline。
+[事件字段契约](event-envelope.md)。

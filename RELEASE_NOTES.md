@@ -1,4 +1,7 @@
-## Unreleased — public report time and declared availability
+## Unreleased
+
+- Decode Log Insight timestamp_ms as explicit epoch milliseconds in event and case timelines.
+- 事件及案卷时间线按明确毫秒单位读取Log Insight timestamp_ms。
 
 Detailed report fetched_at is null for submission_time_fallback; recorded_at
 and basis remain. Stored evidence and grading are unchanged. Readiness and

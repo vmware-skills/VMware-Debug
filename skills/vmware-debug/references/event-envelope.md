@@ -63,3 +63,12 @@ sources map with little or no adaptation.
 - **Decoupling** — debug never imports monitor/aria/log-insight (CLAUDE.md 踩坑 #21/#32).
 - **Testability** — correlation is pure functions over `Event`; unit tests feed synthetic events.
 - **Transparency** — the cross-skill "联动" happens at the agent layer, visibly, not hidden inside debug.
+
+## Log Insight milliseconds
+
+Log Insight `search_logs` rows carry numeric `timestamp_ms`. When no generic time
+field is present, Debug decodes this field explicitly as epoch milliseconds. Boolean,
+non-numeric and non-finite values are rejected. The stored payload is retained.
+This is the event timestamp; evidence submission/fetch provenance remains in the
+evidence ledger. An `events` carrier with `time` and `severity=unknown` can also
+carry Harden's typed observations into `record_case_timeline`.

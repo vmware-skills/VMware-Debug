@@ -201,6 +201,14 @@ def normalize_event(raw: dict, source: str | None = None) -> Event:
     under ``fields`` so nothing is silently dropped.
     """
     ts_raw = _first(raw, "ts", "timestamp", "time", "createTime", "startTimeUTC")
+    if ts_raw is None and "timestamp_ms" in raw:
+        milliseconds = raw["timestamp_ms"]
+        if isinstance(milliseconds, bool) or not isinstance(milliseconds, (int, float)):
+            raise ValueError("timestamp_ms must be a numeric epoch-millisecond value from the source")
+        try:
+            ts_raw = datetime.fromtimestamp(milliseconds / 1000.0, timezone.utc).isoformat()
+        except (ValueError, OverflowError, OSError):
+            raise ValueError("timestamp_ms is outside the supported finite datetime range") from None
     if ts_raw is None:
         # Remedy before evidence: `raw` is a whole caller-supplied event, the
         # one part of this message whose length this code does not control.
@@ -208,10 +216,9 @@ def normalize_event(raw: dict, source: str | None = None) -> Event:
         # this text and says it, and saying it twice is what pushed the
         # composed message past the cap.
         raise ValueError(
-            "event has no timestamp field — expected one of "
-            "ts/timestamp/time/createTime/startTimeUTC. Add 'ts' (ISO-8601, epoch "
-            "seconds, or epoch millis) from the event as vmware-monitor / "
-            "vmware-aria / vmware-log-insight returned it. "
+            "event has no timestamp field — expected "
+            "ts/timestamp/time/createTime/startTimeUTC or numeric timestamp_ms. "
+            "Add 'ts' (ISO-8601, epoch seconds or millis) from the producing skill. "
             f"Offending event: {_short_repr(raw)}"
         )
 
@@ -223,7 +230,7 @@ def normalize_event(raw: dict, source: str | None = None) -> Event:
     text = _first(raw, "text", "message", "msg", "description", "fullFormattedMessage")
 
     known = {
-        "ts", "timestamp", "time", "createTime", "startTimeUTC",
+        "ts", "timestamp", "time", "createTime", "startTimeUTC", "timestamp_ms",
         "source", "skill", "severity", "criticality", "level", "status",
         "entity", "entity_name", "resourceName", "vm", "vm_name", "object", "host",
         "text", "message", "msg", "description", "fullFormattedMessage",
