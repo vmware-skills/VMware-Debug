@@ -27,3 +27,5 @@ CI 只验证本地回归。
 英文正本：[TESTING.md](TESTING.md)。
 
 能力评分默认写临时运行目录；设置 `VMWARE_CAPABILITY_OUTPUT=/绝对路径/scores.json` 可保留结果，不再隐式改写已跟踪基线。
+
+案卷目录0700断言要求POSIX mode实际执行；Windows案卷测试尚未建立NTFS ACL隔离保证。

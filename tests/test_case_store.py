@@ -15,6 +15,7 @@ implied:
 from __future__ import annotations
 
 import json
+import os
 import stat
 
 import pytest
@@ -99,6 +100,7 @@ class TestCreate:
         assert case.case_id in str(e.value)
         assert (case_dir(case.case_id) / "evidence" / "E001.json").exists()
 
+    @pytest.mark.skipif(os.name != "posix", reason="requires POSIX directory mode enforcement")
     def test_the_directory_is_not_world_readable(self):
         """Cases hold customer topology, hostnames and log excerpts."""
         d = case_dir(create_case(a_scope(), at=AT).case_id)

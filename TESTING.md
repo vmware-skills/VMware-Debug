@@ -32,3 +32,5 @@ Conversation/model evaluation is also separate from `pytest`; local mocks do not
 CI runs the local regression contract; it does not certify lab/UAT. See [中文说明](TESTING-CN.md).
 
 Capability output defaults to a temporary run directory. Set `VMWARE_CAPABILITY_OUTPUT=/absolute/path/scores.json` to retain it. Tracked baseline scores are never implicitly rewritten.
+
+The case-directory0700 assertion requires POSIX mode enforcement. Windows case tests do not establish NTFS ACL isolation; that platform guarantee remains unverified.
