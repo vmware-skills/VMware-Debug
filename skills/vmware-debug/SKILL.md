@@ -84,7 +84,7 @@ For a gateway, progressively load the [two small read-only toolsets](references/
 ## Common Workflows
 
 ### 1. "Here's a pile of logs / alarms — what broke?"
-1. Collect events with the data-source skills (e.g. MCP tools vmware-monitor `get_events`, vmware-log-insight `search_logs`, vmware-aria `list_alerts`).
+1. Collect events with the data-source skills (e.g. [MCP](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide.md) tools vmware-monitor `get_events`, vmware-log-insight `search_logs`, vmware-aria `list_alerts`).
 2. Pass them all to **`build_incident_timeline`** (envelope below). Read the top hypothesis + `next_checks`.
 3. Follow `next_checks` to pull more targeted data; re-run `build_incident_timeline` to confirm.
 4. **Failure branch — no events come back:** the affected target may be unreachable. Run the source skill's `doctor`/health first; a 503/timeout is a *signal* (platform not ready), not a dead end.
